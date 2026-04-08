@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Control - Inventario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4 shadow">
+    <div class="container">
+        <span class="navbar-brand">Sistema de Inventario</span>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline-danger btn-sm" type="submit">Cerrar Sesión</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Gestión de Productos</h3>
+            <a th:href="@{/productos/nuevo}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Añadir Producto
+            </a>
+        </div>
+
+        <p class="text-muted">Bienvenido. Aquí puedes gestionar el stock y precios.</p>
+        <hr>
+
+        <table class="table table-striped table-hover mt-3">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="'$' + ${p.precio}"></td>
+                <td th:text="${p.stock}"></td>
+                <td class="text-center">
+                    <a th:href="@{/productos/editar/{id}(id=${p.id})}"
+                       class="btn btn-warning btn-sm me-2">
+                        Editar
+                    </a>
+
+                    <a th:href="@{/productos/eliminar/{id}(id=${p.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Estás segura de eliminar este producto?')">
+                        Borrar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
