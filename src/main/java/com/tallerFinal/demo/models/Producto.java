@@ -10,8 +10,10 @@ public class Producto {
     private Long id;
 
     private String nombre;
+    private String sabor;
+    private String descripcion;
+    private String proveedor;
     private Double precio;
-    private Integer stock;
 
     @ManyToOne
     @JoinColumn(name = "categoria_id")
@@ -25,14 +27,6 @@ public class Producto {
         this.id = id;
     }
 
-    public Double getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(Double precio) {
-        this.precio = precio;
-    }
-
     public String getNombre() {
         return nombre;
     }
@@ -41,12 +35,36 @@ public class Producto {
         this.nombre = nombre;
     }
 
-    public Integer getStock() {
-        return stock;
+    public String getSabor() {
+        return sabor;
     }
 
-    public void setStock(Integer stock) {
-        this.stock = stock;
+    public void setSabor(String sabor) {
+        this.sabor = sabor;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public String getProveedor() {
+        return proveedor;
+    }
+
+    public void setProveedor(String proveedor) {
+        this.proveedor = proveedor;
+    }
+
+    public Double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Double precio) {
+        this.precio = precio;
     }
 
     public Categoria getCategoria() {

@@ -2,56 +2,61 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Panel de Control - Inventario</title>
+    <title>Heladería - Panel de Control</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-<nav class="navbar navbar-dark bg-dark mb-4 shadow">
+<body style="background: #fff2e6;">
+<nav style="background: #d9892a;" class="navbar navbar-dark mb-4 shadow">
     <div class="container">
-        <span class="navbar-brand">Sistema de Inventario</span>
+        <span style="color: white; font-weight: bold;" class="navbar-brand">🍦 Heladería</span>
         <form th:action="@{/logout}" method="post">
-            <button class="btn btn-outline-danger btn-sm" type="submit">Cerrar Sesión</button>
+            <button class="btn btn-outline-light btn-sm" type="submit">Salir</button>
         </form>
     </div>
 </nav>
 
 <div class="container">
-    <div class="card shadow-sm p-4">
+    <div class="card shadow p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3>Gestión de Productos</h3>
-            <a th:href="@{/productos/nuevo}" class="btn btn-primary">
-                <i class="bi bi-plus-circle"></i> Añadir Producto
+            <h3 style="color: #c97e2a;">Gestión de Helados</h3>
+            <a style="background: #d9892a; border: none;" th:href="@{/productos/nuevo}" class="btn btn-primary">
+                Agregar Helado
             </a>
         </div>
 
-        <p class="text-muted">Bienvenido. Aquí puedes gestionar el stock y precios.</p>
+        <p class="text-muted">Aquí puedes agregar y ver los helados disponibles</p>
         <hr>
 
         <table class="table table-striped table-hover mt-3">
-            <thead class="table-dark">
+            <thead style="background: #d9892a; color: white;">
             <tr>
                 <th>ID</th>
                 <th>Nombre</th>
+                <th>Sabor</th>
+                <th>Descripción</th>
+                <th>Proveedor</th>
                 <th>Precio</th>
-                <th>Stock</th>
+                <th>Origen</th>
                 <th class="text-center">Acciones</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="p : ${productos}">
-                <td th:text="${p.id}"></td>
-                <td th:text="${p.nombre}"></td>
-                <td th:text="'$' + ${p.precio}"></td>
-                <td th:text="${p.stock}"></td>
+                <td th:text="${p.id}">2</td>
+                <td th:text="${p.nombre}">2</td>
+                <td th:text="${p.sabor}">2</td>
+                <td th:text="${p.descripcion}">2</td>
+                <td th:text="${p.proveedor}">2</td>
+                <td th:text="'$' + ${p.precio}">2</td>
+                <td th:text="${p.categoria.nombre}">2</td>
                 <td class="text-center">
                     <a th:href="@{/productos/editar/{id}(id=${p.id})}"
                        class="btn btn-warning btn-sm me-2">
                         Editar
                     </a>
-
                     <a th:href="@{/productos/eliminar/{id}(id=${p.id})}"
                        class="btn btn-danger btn-sm"
-                       onclick="return confirm('¿Estás segura de eliminar este producto?')">
+                       onclick="return confirm('¿Eliminar este helado?')">
                         Borrar
                     </a>
                 </td>
@@ -60,7 +65,5 @@
         </table>
     </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
