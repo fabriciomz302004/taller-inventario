@@ -42,7 +42,7 @@ public class ProductoController {
         Producto producto = productoService.obtenerPorId(id);
         model.addAttribute("producto", producto);
         model.addAttribute("categorias", categoriaService.listarTodas());
-        return "form-producto"; // Usamos el mismo formulario de registro
+        return "form-producto";
     }
 
     @GetMapping("/eliminar/{id}")
